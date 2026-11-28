@@ -11,9 +11,9 @@ Maintained by [cybrxprt](https://www.cybrxprt.com/open-source) · Explore [AI Re
 Validate the dataset, view breakdowns, or query incidents by OWASP/ATLAS/category:
 
 ```bash
-npx @cybrxprt/ai-security-incidents stats
-npx @cybrxprt/ai-security-incidents query --category mcp
-npx @cybrxprt/ai-security-incidents query --owasp LLM01 --format json
+npx -y github:cybrxprt/ai-security-incidents stats
+npx -y github:cybrxprt/ai-security-incidents query --category mcp
+npx -y github:cybrxprt/ai-security-incidents query --owasp LLM01 --format json
 ```
 
 Machine-readable compiled catalog: [`data/incidents.json`](./data/incidents.json).
