@@ -1,0 +1,38 @@
+{
+  "name": "@cybrxprt/ai-security-incidents",
+  "version": "1.0.0",
+  "description": "Structured open dataset, JSON Schema validator, and query CLI for real-world LLM, RAG, MCP, and AI infrastructure security incidents mapped to OWASP LLM Top 10 and MITRE ATLAS.",
+  "type": "module",
+  "bin": {
+    "ai-incidents": "./bin/ai-incidents.mjs"
+  },
+  "exports": {
+    ".": "./src/validator.mjs"
+  },
+  "scripts": {
+    "build": "node bin/ai-incidents.mjs build",
+    "validate": "node bin/ai-incidents.mjs validate",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "ai-security",
+    "mitre-atlas",
+    "owasp-llm",
+    "security-incidents",
+    "threat-intelligence",
+    "dataset",
+    "mcp-security",
+    "llm-security",
+    "cybrxprt"
+  ],
+  "author": "cybrxprt <hello@cybrxprt.com>",
+  "license": "MIT",
+  "homepage": "https://www.cybrxprt.com/open-source",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cybrxprt/ai-security-incidents.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

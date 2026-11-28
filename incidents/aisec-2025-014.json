@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2025-014",
+  "title": "Unauthenticated local LLM inference endpoints exposed on port 11434",
+  "year": 2025,
+  "category": "infra",
+  "owasp": "LLM10",
+  "atlas": "AML.T0040",
+  "severity": "high",
+  "affectedSurface": "Self-hosted LLM inference servers bound to 0.0.0.0:11434",
+  "summary": "Internet scans discovered tens of thousands of self-hosted LLM servers listening unauthenticated on public IPs, enabling unauthorized compute theft, custom model extraction, and unrestricted inference abuse.",
+  "rootCause": "Binding local model runners to 0.0.0.0 or Docker host bridges without reverse-proxy authentication or host firewall rules.",
+  "defenses": [
+    "Bind self-hosted inference APIs strictly to 127.0.0.1 behind mTLS/OIDC reverse proxies",
+    "Check external IPs continuously using @cybrxprt/surface or passive Shodan lookups",
+    "Enforce rate limits and egress firewall policies on AI GPU hosts"
+  ]
+}

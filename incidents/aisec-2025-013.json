@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2025-013",
+  "title": "Hosted MCP server cross-tenant cache exposure via shared backend caching",
+  "year": 2025,
+  "category": "mcp",
+  "owasp": "LLM02",
+  "atlas": "AML.T0024",
+  "severity": "critical",
+  "affectedSurface": "Multi-tenant hosted MCP endpoint",
+  "summary": "A logic bug in a multi-tenant hosted MCP integration caused cached workspace objects from one customer tenant to be exposed in another customer's MCP context.",
+  "rootCause": "In-memory/shared cache keys in the hosted MCP connector omitted full tenant isolation identifiers.",
+  "defenses": [
+    "Key all hosted MCP caches and vector lookups by verified cryptographic tenant and user identity",
+    "Run automated cross-tenant isolation integration tests on every release",
+    "Monitor MCP egress payloads for cross-workspace object ID mismatches"
+  ]
+}

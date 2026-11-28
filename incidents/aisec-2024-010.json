@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2024-010",
+  "title": "Enterprise SaaS copilot oversharing restricted HR and M&A folders",
+  "year": 2024,
+  "category": "rag",
+  "owasp": "LLM02",
+  "atlas": "AML.T0024",
+  "severity": "high",
+  "affectedSurface": "Enterprise M365 Copilot / SharePoint search index",
+  "summary": "Rollout of enterprise AI workspace search allowed standard employees to query confidential payroll spreadsheets and M&A folders that had legacy 'Everyone except external users' permissions.",
+  "rootCause": "Over-permissive legacy SharePoint/Drive ACLs became trivial to discover via semantic natural-language search.",
+  "defenses": [
+    "Run Restricted SharePoint Search and audit broad site permissions prior to AI rollout",
+    "Apply sensitivity labels with encryption and explicit group-level access reviews",
+    "Exclude sensitive HR, Legal, and Finance libraries from default enterprise AI indexes"
+  ]
+}

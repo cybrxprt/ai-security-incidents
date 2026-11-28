@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2023-003",
+  "title": "Dealership customer support chatbot manipulated via prompt override",
+  "year": 2023,
+  "category": "llm",
+  "owasp": "LLM01",
+  "atlas": "AML.T0051",
+  "severity": "high",
+  "affectedSurface": "Public web customer-facing LLM widget",
+  "summary": "Public visitors bypassed intended sales support guardrails on an automotive dealer chatbot, prompting the model to write Python code and commit to legally non-standard vehicle offers.",
+  "rootCause": "Reliance solely on system prompt instructions without deterministic business-logic validation or output policy checks.",
+  "defenses": [
+    "Enforce strict topic classifiers and output guardrails outside the LLM prompt",
+    "Require deterministic server-side approval for any pricing, contract, or policy commitment",
+    "Run automated adversarial prompt-injection suites before public launch"
+  ]
+}

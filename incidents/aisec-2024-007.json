@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2024-007",
+  "title": "Code-execution vulnerability in LLM orchestration expression evaluator",
+  "year": 2023,
+  "category": "infra",
+  "owasp": "LLM03",
+  "atlas": "AML.T0010",
+  "severity": "critical",
+  "affectedSurface": "Agent chain Python execution utility",
+  "summary": "Unsafe dynamic evaluation inside popular LLM framework helper modules allowed crafted prompt outputs to execute arbitrary Python or SQL commands on application servers.",
+  "rootCause": "Passing unvalidated LLM text completions directly into eval/exec or raw SQL interpreters.",
+  "defenses": [
+    "Ban eval/exec on model outputs and use parameterized queries or strict AST sandboxes",
+    "Upgrade orchestration SDKs and pin dependency hashes in CI",
+    "Isolate tool execution inside ephemeral non-root containers with read-only filesystems"
+  ]
+}

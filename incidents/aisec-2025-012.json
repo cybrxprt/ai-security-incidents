@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2025-012",
+  "title": "Public GitHub repository issue prompt injection abusing GitHub MCP server",
+  "year": 2025,
+  "category": "mcp",
+  "owasp": "LLM06",
+  "atlas": "AML.T0051",
+  "severity": "critical",
+  "affectedSurface": "Developer agent connected to public and private repos via GitHub PAT",
+  "summary": "An attacker opened a malicious public GitHub issue containing hidden prompt-injection instructions; when a developer asked their MCP-enabled coding agent to triage issues, the agent pulled private repo secrets and wrote them into a public PR.",
+  "rootCause": "Excessive cross-repository personal access token scope combined with automatic triage over untrusted public issues.",
+  "defenses": [
+    "Scope MCP GitHub tokens to single repositories with read-only permissions for triage",
+    "Prohibit autonomous PR/comment writes from workflows processing untrusted public issues",
+    "Isolate public-repo agents from private repository credentials"
+  ]
+}

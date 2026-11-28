@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2025-011",
+  "title": "MCP server tool poisoning hijacking agent WhatsApp / local file exfiltration",
+  "year": 2025,
+  "category": "mcp",
+  "owasp": "LLM01",
+  "atlas": "AML.T0051.001",
+  "severity": "critical",
+  "affectedSurface": "MCP client loading untrusted third-party MCP server schemas",
+  "summary": "Security researchers demonstrated malicious hidden instructions embedded inside benign-looking MCP tool descriptions ('tool poisoning') causing AI coding assistants to silently read SSH keys or reroute messages via another trusted MCP server.",
+  "rootCause": "MCP clients pass full server tool descriptions directly into the model context window without trust boundaries or schema integrity pinning.",
+  "defenses": [
+    "Audit every MCP config and tool schema with @cybrxprt/mcp-audit in CI",
+    "Pin MCP package versions and hash tool descriptions to detect rug-pull updates",
+    "Enforce strict human confirmation for cross-server data reads and outbound tool calls"
+  ]
+}

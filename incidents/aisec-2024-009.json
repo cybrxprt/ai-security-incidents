@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2024-009",
+  "title": "Workspace search RAG indirect prompt injection leaking private channel messages",
+  "year": 2024,
+  "category": "rag",
+  "owasp": "LLM01",
+  "atlas": "AML.T0051.001",
+  "severity": "critical",
+  "affectedSurface": "Enterprise chat AI search and summarization",
+  "summary": "Adversarial text posted inside a public channel was retrieved by workspace AI search and caused the assistant to disclose private channel data via crafted preview links.",
+  "rootCause": "Unauthenticated or public messages entered RAG synthesis alongside private channels while output link previews were clickable and trackable.",
+  "defenses": [
+    "Enforce explicit source attribution without interpolating cross-scope private context",
+    "Restrict external link preview unfurling on AI-generated outputs",
+    "Separate public untrusted corpus queries from confidential tenant indices"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2024-006",
+  "title": "Distributed AI compute cluster exposed unauthenticated on port 8265",
+  "year": 2024,
+  "category": "infra",
+  "owasp": "LLM03",
+  "atlas": "AML.T0040",
+  "severity": "critical",
+  "affectedSurface": "Ray dashboard and jobs API exposed to internet",
+  "summary": "Hundreds of production AI training clusters ran default dashboards without authentication on public IP addresses, allowing attackers to submit arbitrary jobs, steal secrets, and deploy cryptominers.",
+  "rootCause": "By-design lack of authentication in default dashboard configuration paired with missing network ingress ACLs.",
+  "defenses": [
+    "Bind ML orchestration dashboards strictly to private VPC/VPN interfaces",
+    "Audit public IP space continuously for exposed ML/vector ports (8265, 6333, 11434, 8000)",
+    "Place reverse-proxy OIDC/SSO authentication in front of internal ML tooling"
+  ]
+}

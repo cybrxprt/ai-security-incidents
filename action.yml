@@ -1,0 +1,15 @@
+name: "cybrxprt AI Security Incidents Validator"
+description: "Validate and query the cybrxprt structured AI security incidents catalog in CI."
+author: "cybrxprt"
+branding:
+  icon: "database"
+  color: "red"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Validate incident schema and dataset
+      shell: bash
+      run: |
+        node "${{ github.action_path }}/bin/ai-incidents.mjs" validate
+        node "${{ github.action_path }}/bin/ai-incidents.mjs" stats

@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2023-001",
+  "title": "ChatGPT Redis cache cross-account prompt and payment snippet leak",
+  "year": 2023,
+  "category": "infra",
+  "owasp": "LLM02",
+  "atlas": "AML.T0024",
+  "severity": "critical",
+  "affectedSurface": "Chat session caching layer",
+  "summary": "A connection pooling bug in an open-source Redis client caused cached chat conversation titles and limited subscriber billing metadata from active users to be returned to unrelated sessions.",
+  "rootCause": "Cancelled async requests left unread Redis responses on reused pooled connections, serving previous callers' payloads.",
+  "defenses": [
+    "Enforce per-request correlation IDs and isolate user session caches by signed tenant keys",
+    "Pin client library patches for connection-pool cancellation handling",
+    "Treat conversational AI telemetry and cache keys as sensitive PII stores"
+  ]
+}

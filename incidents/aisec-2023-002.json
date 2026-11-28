@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2023-002",
+  "title": "Enterprise source code and meeting transcripts pasted into public consumer LLM",
+  "year": 2023,
+  "category": "llm",
+  "owasp": "LLM02",
+  "atlas": "AML.T0024",
+  "severity": "high",
+  "affectedSurface": "Employee browser access to unapproved consumer AI",
+  "summary": "Engineers pasted proprietary semiconductor source code and confidential internal meeting transcripts into a consumer generative AI web interface with default model-training retention enabled.",
+  "rootCause": "Absence of an enforced AI Acceptable Use Policy, enterprise zero-data-retention contracts, and browser/proxy DLP controls.",
+  "defenses": [
+    "Deploy enterprise-licensed AI endpoints with contractual zero-data-retention (ZDR)",
+    "Enforce browser extension and CASB DLP blocking proprietary code paste into consumer AI tools",
+    "Publish an approved AI Acceptable Use Policy and internal alternative"
+  ]
+}

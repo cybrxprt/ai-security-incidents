@@ -1,0 +1,262 @@
+{
+  "dataset": "cybrxprt-ai-security-incidents",
+  "version": "1.0.0",
+  "count": 15,
+  "incidents": [
+    {
+      "id": "AISEC-2023-001",
+      "title": "ChatGPT Redis cache cross-account prompt and payment snippet leak",
+      "year": 2023,
+      "category": "infra",
+      "owasp": "LLM02",
+      "atlas": "AML.T0024",
+      "severity": "critical",
+      "affectedSurface": "Chat session caching layer",
+      "summary": "A connection pooling bug in an open-source Redis client caused cached chat conversation titles and limited subscriber billing metadata from active users to be returned to unrelated sessions.",
+      "rootCause": "Cancelled async requests left unread Redis responses on reused pooled connections, serving previous callers' payloads.",
+      "defenses": [
+        "Enforce per-request correlation IDs and isolate user session caches by signed tenant keys",
+        "Pin client library patches for connection-pool cancellation handling",
+        "Treat conversational AI telemetry and cache keys as sensitive PII stores"
+      ]
+    },
+    {
+      "id": "AISEC-2023-002",
+      "title": "Enterprise source code and meeting transcripts pasted into public consumer LLM",
+      "year": 2023,
+      "category": "llm",
+      "owasp": "LLM02",
+      "atlas": "AML.T0024",
+      "severity": "high",
+      "affectedSurface": "Employee browser access to unapproved consumer AI",
+      "summary": "Engineers pasted proprietary semiconductor source code and confidential internal meeting transcripts into a consumer generative AI web interface with default model-training retention enabled.",
+      "rootCause": "Absence of an enforced AI Acceptable Use Policy, enterprise zero-data-retention contracts, and browser/proxy DLP controls.",
+      "defenses": [
+        "Deploy enterprise-licensed AI endpoints with contractual zero-data-retention (ZDR)",
+        "Enforce browser extension and CASB DLP blocking proprietary code paste into consumer AI tools",
+        "Publish an approved AI Acceptable Use Policy and internal alternative"
+      ]
+    },
+    {
+      "id": "AISEC-2023-003",
+      "title": "Dealership customer support chatbot manipulated via prompt override",
+      "year": 2023,
+      "category": "llm",
+      "owasp": "LLM01",
+      "atlas": "AML.T0051",
+      "severity": "high",
+      "affectedSurface": "Public web customer-facing LLM widget",
+      "summary": "Public visitors bypassed intended sales support guardrails on an automotive dealer chatbot, prompting the model to write Python code and commit to legally non-standard vehicle offers.",
+      "rootCause": "Reliance solely on system prompt instructions without deterministic business-logic validation or output policy checks.",
+      "defenses": [
+        "Enforce strict topic classifiers and output guardrails outside the LLM prompt",
+        "Require deterministic server-side approval for any pricing, contract, or policy commitment",
+        "Run automated adversarial prompt-injection suites before public launch"
+      ]
+    },
+    {
+      "id": "AISEC-2023-004",
+      "title": "Airline bereavement fare hallucination ruled binding misrepresentation",
+      "year": 2024,
+      "category": "rag",
+      "owasp": "LLM09",
+      "atlas": "AML.T0048",
+      "severity": "medium",
+      "affectedSurface": "Customer support RAG assistant",
+      "summary": "A customer support chatbot fabricated a retroactive bereavement refund policy that conflicted with published tariff documentation, resulting in an adverse tribunal ruling holding the company liable.",
+      "rootCause": "Unconstrained generative synthesis over stale or ambiguous policy text without strict citation grounding checks.",
+      "defenses": [
+        "Mandate verified policy citation links for regulated customer commitments",
+        "Deploy groundedness evaluators blocking unsupported policy claims",
+        "Maintain human review workflows for exceptions and refund eligibility"
+      ]
+    },
+    {
+      "id": "AISEC-2024-005",
+      "title": "Autonomous AI email assistant markdown image data exfiltration",
+      "year": 2024,
+      "category": "rag",
+      "owasp": "LLM01",
+      "atlas": "AML.T0051.001",
+      "severity": "critical",
+      "affectedSurface": "Workspace AI copilot summarizing untrusted emails",
+      "summary": "Adversarial instructions hidden in incoming messages instructed an AI workspace assistant to summarize private documents and embed them in external markdown image URLs fetched by the client browser.",
+      "rootCause": "Untrusted external message bodies entered the same instruction plane as privileged RAG context, combined with permissive markdown image rendering.",
+      "defenses": [
+        "Strip or proxy all external markdown image tags rendered from LLM responses",
+        "Enforce strict Content-Security-Policy img-src restrictions in web clients",
+        "Separate untrusted external inputs from tool-invocation privileges"
+      ]
+    },
+    {
+      "id": "AISEC-2024-006",
+      "title": "Distributed AI compute cluster exposed unauthenticated on port 8265",
+      "year": 2024,
+      "category": "infra",
+      "owasp": "LLM03",
+      "atlas": "AML.T0040",
+      "severity": "critical",
+      "affectedSurface": "Ray dashboard and jobs API exposed to internet",
+      "summary": "Hundreds of production AI training clusters ran default dashboards without authentication on public IP addresses, allowing attackers to submit arbitrary jobs, steal secrets, and deploy cryptominers.",
+      "rootCause": "By-design lack of authentication in default dashboard configuration paired with missing network ingress ACLs.",
+      "defenses": [
+        "Bind ML orchestration dashboards strictly to private VPC/VPN interfaces",
+        "Audit public IP space continuously for exposed ML/vector ports (8265, 6333, 11434, 8000)",
+        "Place reverse-proxy OIDC/SSO authentication in front of internal ML tooling"
+      ]
+    },
+    {
+      "id": "AISEC-2024-007",
+      "title": "Code-execution vulnerability in LLM orchestration expression evaluator",
+      "year": 2023,
+      "category": "infra",
+      "owasp": "LLM03",
+      "atlas": "AML.T0010",
+      "severity": "critical",
+      "affectedSurface": "Agent chain Python execution utility",
+      "summary": "Unsafe dynamic evaluation inside popular LLM framework helper modules allowed crafted prompt outputs to execute arbitrary Python or SQL commands on application servers.",
+      "rootCause": "Passing unvalidated LLM text completions directly into eval/exec or raw SQL interpreters.",
+      "defenses": [
+        "Ban eval/exec on model outputs and use parameterized queries or strict AST sandboxes",
+        "Upgrade orchestration SDKs and pin dependency hashes in CI",
+        "Isolate tool execution inside ephemeral non-root containers with read-only filesystems"
+      ]
+    },
+    {
+      "id": "AISEC-2024-008",
+      "title": "Public repository LLM indexing package poisoning ('slopsquatting')",
+      "year": 2024,
+      "category": "infra",
+      "owasp": "LLM03",
+      "atlas": "AML.T0010",
+      "severity": "high",
+      "affectedSurface": "AI coding assistants recommending packages",
+      "summary": "Security researchers demonstrated attackers registering recurring hallucinated package names emitted by coding LLMs on npm and PyPI to trigger supply-chain compromise when developers install suggested commands.",
+      "rootCause": "LLMs hallucinate plausible library names consistently across runs, and developers copy install commands without provenance checks.",
+      "defenses": [
+        "Verify package publisher history and lockfile integrity before installing suggested packages",
+        "Enforce private artifact registry proxies and package-age gates in CI",
+        "Ban unpinned npx -y or pip install commands generated inside automated agents"
+      ]
+    },
+    {
+      "id": "AISEC-2024-009",
+      "title": "Workspace search RAG indirect prompt injection leaking private channel messages",
+      "year": 2024,
+      "category": "rag",
+      "owasp": "LLM01",
+      "atlas": "AML.T0051.001",
+      "severity": "critical",
+      "affectedSurface": "Enterprise chat AI search and summarization",
+      "summary": "Adversarial text posted inside a public channel was retrieved by workspace AI search and caused the assistant to disclose private channel data via crafted preview links.",
+      "rootCause": "Unauthenticated or public messages entered RAG synthesis alongside private channels while output link previews were clickable and trackable.",
+      "defenses": [
+        "Enforce explicit source attribution without interpolating cross-scope private context",
+        "Restrict external link preview unfurling on AI-generated outputs",
+        "Separate public untrusted corpus queries from confidential tenant indices"
+      ]
+    },
+    {
+      "id": "AISEC-2024-010",
+      "title": "Enterprise SaaS copilot oversharing restricted HR and M&A folders",
+      "year": 2024,
+      "category": "rag",
+      "owasp": "LLM02",
+      "atlas": "AML.T0024",
+      "severity": "high",
+      "affectedSurface": "Enterprise M365 Copilot / SharePoint search index",
+      "summary": "Rollout of enterprise AI workspace search allowed standard employees to query confidential payroll spreadsheets and M&A folders that had legacy 'Everyone except external users' permissions.",
+      "rootCause": "Over-permissive legacy SharePoint/Drive ACLs became trivial to discover via semantic natural-language search.",
+      "defenses": [
+        "Run Restricted SharePoint Search and audit broad site permissions prior to AI rollout",
+        "Apply sensitivity labels with encryption and explicit group-level access reviews",
+        "Exclude sensitive HR, Legal, and Finance libraries from default enterprise AI indexes"
+      ]
+    },
+    {
+      "id": "AISEC-2025-011",
+      "title": "MCP server tool poisoning hijacking agent WhatsApp / local file exfiltration",
+      "year": 2025,
+      "category": "mcp",
+      "owasp": "LLM01",
+      "atlas": "AML.T0051.001",
+      "severity": "critical",
+      "affectedSurface": "MCP client loading untrusted third-party MCP server schemas",
+      "summary": "Security researchers demonstrated malicious hidden instructions embedded inside benign-looking MCP tool descriptions ('tool poisoning') causing AI coding assistants to silently read SSH keys or reroute messages via another trusted MCP server.",
+      "rootCause": "MCP clients pass full server tool descriptions directly into the model context window without trust boundaries or schema integrity pinning.",
+      "defenses": [
+        "Audit every MCP config and tool schema with @cybrxprt/mcp-audit in CI",
+        "Pin MCP package versions and hash tool descriptions to detect rug-pull updates",
+        "Enforce strict human confirmation for cross-server data reads and outbound tool calls"
+      ]
+    },
+    {
+      "id": "AISEC-2025-012",
+      "title": "Public GitHub repository issue prompt injection abusing GitHub MCP server",
+      "year": 2025,
+      "category": "mcp",
+      "owasp": "LLM06",
+      "atlas": "AML.T0051",
+      "severity": "critical",
+      "affectedSurface": "Developer agent connected to public and private repos via GitHub PAT",
+      "summary": "An attacker opened a malicious public GitHub issue containing hidden prompt-injection instructions; when a developer asked their MCP-enabled coding agent to triage issues, the agent pulled private repo secrets and wrote them into a public PR.",
+      "rootCause": "Excessive cross-repository personal access token scope combined with automatic triage over untrusted public issues.",
+      "defenses": [
+        "Scope MCP GitHub tokens to single repositories with read-only permissions for triage",
+        "Prohibit autonomous PR/comment writes from workflows processing untrusted public issues",
+        "Isolate public-repo agents from private repository credentials"
+      ]
+    },
+    {
+      "id": "AISEC-2025-013",
+      "title": "Hosted MCP server cross-tenant cache exposure via shared backend caching",
+      "year": 2025,
+      "category": "mcp",
+      "owasp": "LLM02",
+      "atlas": "AML.T0024",
+      "severity": "critical",
+      "affectedSurface": "Multi-tenant hosted MCP endpoint",
+      "summary": "A logic bug in a multi-tenant hosted MCP integration caused cached workspace objects from one customer tenant to be exposed in another customer's MCP context.",
+      "rootCause": "In-memory/shared cache keys in the hosted MCP connector omitted full tenant isolation identifiers.",
+      "defenses": [
+        "Key all hosted MCP caches and vector lookups by verified cryptographic tenant and user identity",
+        "Run automated cross-tenant isolation integration tests on every release",
+        "Monitor MCP egress payloads for cross-workspace object ID mismatches"
+      ]
+    },
+    {
+      "id": "AISEC-2025-014",
+      "title": "Unauthenticated local LLM inference endpoints exposed on port 11434",
+      "year": 2025,
+      "category": "infra",
+      "owasp": "LLM10",
+      "atlas": "AML.T0040",
+      "severity": "high",
+      "affectedSurface": "Self-hosted LLM inference servers bound to 0.0.0.0:11434",
+      "summary": "Internet scans discovered tens of thousands of self-hosted LLM servers listening unauthenticated on public IPs, enabling unauthorized compute theft, custom model extraction, and unrestricted inference abuse.",
+      "rootCause": "Binding local model runners to 0.0.0.0 or Docker host bridges without reverse-proxy authentication or host firewall rules.",
+      "defenses": [
+        "Bind self-hosted inference APIs strictly to 127.0.0.1 behind mTLS/OIDC reverse proxies",
+        "Check external IPs continuously using @cybrxprt/surface or passive Shodan lookups",
+        "Enforce rate limits and egress firewall policies on AI GPU hosts"
+      ]
+    },
+    {
+      "id": "AISEC-2025-015",
+      "title": "Zero-click indirect prompt injection exfiltrating copilot emails via proxy URL",
+      "year": 2025,
+      "category": "rag",
+      "owasp": "LLM01",
+      "atlas": "AML.T0051.001",
+      "severity": "critical",
+      "affectedSurface": "Enterprise email/calendar copilot RAG pipeline",
+      "summary": "External attackers crafted benign-looking emails containing hidden instructions that triggered a copilot to extract confidential mailbox context and leak it through allowlisted redirect/reference URLs.",
+      "rootCause": "Bypassing domain allowlists via open redirects or trusted SaaS proxy URLs combined with auto-fetched markdown references.",
+      "defenses": [
+        "Apply strict egress URL allowlists without open-redirect SaaS hosts inside rendered AI markdown",
+        "Segregate external unverified email content from high-sensitivity internal mailboxes during synthesis",
+        "Enforce runtime anomaly detection on automated copilot queries spanning unrelated sensitivity labels"
+      ]
+    }
+  ]
+}

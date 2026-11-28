@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2024-008",
+  "title": "Public repository LLM indexing package poisoning ('slopsquatting')",
+  "year": 2024,
+  "category": "infra",
+  "owasp": "LLM03",
+  "atlas": "AML.T0010",
+  "severity": "high",
+  "affectedSurface": "AI coding assistants recommending packages",
+  "summary": "Security researchers demonstrated attackers registering recurring hallucinated package names emitted by coding LLMs on npm and PyPI to trigger supply-chain compromise when developers install suggested commands.",
+  "rootCause": "LLMs hallucinate plausible library names consistently across runs, and developers copy install commands without provenance checks.",
+  "defenses": [
+    "Verify package publisher history and lockfile integrity before installing suggested packages",
+    "Enforce private artifact registry proxies and package-age gates in CI",
+    "Ban unpinned npx -y or pip install commands generated inside automated agents"
+  ]
+}

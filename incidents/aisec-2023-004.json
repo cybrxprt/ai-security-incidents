@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2023-004",
+  "title": "Airline bereavement fare hallucination ruled binding misrepresentation",
+  "year": 2024,
+  "category": "rag",
+  "owasp": "LLM09",
+  "atlas": "AML.T0048",
+  "severity": "medium",
+  "affectedSurface": "Customer support RAG assistant",
+  "summary": "A customer support chatbot fabricated a retroactive bereavement refund policy that conflicted with published tariff documentation, resulting in an adverse tribunal ruling holding the company liable.",
+  "rootCause": "Unconstrained generative synthesis over stale or ambiguous policy text without strict citation grounding checks.",
+  "defenses": [
+    "Mandate verified policy citation links for regulated customer commitments",
+    "Deploy groundedness evaluators blocking unsupported policy claims",
+    "Maintain human review workflows for exceptions and refund eligibility"
+  ]
+}

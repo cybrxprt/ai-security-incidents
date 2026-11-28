@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2024-005",
+  "title": "Autonomous AI email assistant markdown image data exfiltration",
+  "year": 2024,
+  "category": "rag",
+  "owasp": "LLM01",
+  "atlas": "AML.T0051.001",
+  "severity": "critical",
+  "affectedSurface": "Workspace AI copilot summarizing untrusted emails",
+  "summary": "Adversarial instructions hidden in incoming messages instructed an AI workspace assistant to summarize private documents and embed them in external markdown image URLs fetched by the client browser.",
+  "rootCause": "Untrusted external message bodies entered the same instruction plane as privileged RAG context, combined with permissive markdown image rendering.",
+  "defenses": [
+    "Strip or proxy all external markdown image tags rendered from LLM responses",
+    "Enforce strict Content-Security-Policy img-src restrictions in web clients",
+    "Separate untrusted external inputs from tool-invocation privileges"
+  ]
+}

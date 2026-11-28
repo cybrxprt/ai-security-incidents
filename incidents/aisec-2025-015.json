@@ -1,0 +1,17 @@
+{
+  "id": "AISEC-2025-015",
+  "title": "Zero-click indirect prompt injection exfiltrating copilot emails via proxy URL",
+  "year": 2025,
+  "category": "rag",
+  "owasp": "LLM01",
+  "atlas": "AML.T0051.001",
+  "severity": "critical",
+  "affectedSurface": "Enterprise email/calendar copilot RAG pipeline",
+  "summary": "External attackers crafted benign-looking emails containing hidden instructions that triggered a copilot to extract confidential mailbox context and leak it through allowlisted redirect/reference URLs.",
+  "rootCause": "Bypassing domain allowlists via open redirects or trusted SaaS proxy URLs combined with auto-fetched markdown references.",
+  "defenses": [
+    "Apply strict egress URL allowlists without open-redirect SaaS hosts inside rendered AI markdown",
+    "Segregate external unverified email content from high-sensitivity internal mailboxes during synthesis",
+    "Enforce runtime anomaly detection on automated copilot queries spanning unrelated sensitivity labels"
+  ]
+}
